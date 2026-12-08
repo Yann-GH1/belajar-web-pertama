@@ -1,3 +1,14 @@
+<style>
+    .selesai {
+        text-decoration: line-through;
+        color: gray;
+    }
+    li {
+        cursor: pointer;
+        margin-bottom: 8px;
+    }
+</style>
+
 <div style="max-width: 500px; margin: 30px auto; padding: 25px; border: 1px solid #ddd; border-radius:  12px; font-family: arial, sans-serif; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
 
 <h1 style="color: blue; text-align: center;">Hi Dunia</h1>
@@ -87,14 +98,19 @@
 <button onclick="tambahTugas()" 
  style="background-color: orange; color: white; padding: 10px 20px; border: none; border-radius: 5px;"> + Tambah Tugas</button>
 <ul id="daftar-tugas" style="margin-top: 15px; font-size: 18px;">
-    <li>Belajar JavaScript</li>
+   
 </ul>
 
 <script>
+    let daftarTugas = document.getElementById('daftar-tugas');
     let dataTersimpan = localStorage.getItem('daftarTugas');
     if (dataTersimpan) {
-        document.getElementById('daftar-tugas').innerHTML = dataTersimpan;
+        daftarTugas.innerHTML = dataTersimpan;
     }  
+    
+    function simpanData() {
+        localStorage.setItem('daftarTugas', daftarTugas.innerHTML);
+    }
 
     function tambahTugas() {
         let teksTugas = document.getElementById('input-tugas').value;
@@ -106,15 +122,37 @@
 
         // 1. Ciptakan tag <li> baru secara otomatis
         let itemBaru = document.createElement('li');
-        itemBaru.innerText = teksTugas;
+        itemBaru.innerText = teksTugas + ' ';
 
-        // 2. Tambahkan <li> baru itu ke dalam wadah <ul id="daftar-tugas">
-            document.getElementById('daftar-tugas').appendChild(itemBaru);  
+        // 2. Pasang fitur coret saat tulisan tugas diklik
+        itemBaru.onclick = function() {
+            itemBaru.classList.toggle('selesai');
+            simpanData();
+        };
 
-            localStorage.setItem('daftarTugas', document.getElementById('daftar-tugas').innerHTML);
 
-        // 3. Kosongkan kotak input setelah menambahkan tugas
-        document.getElementById('input-tugas').value = '';
+        // 3. Buat tombol hapus kecil di samping tugas
+        let tombolHapus = document.createElement('button');
+        tombolHapus.innerText = 'Hapus';
+        tombolHapus.style.marginLeft = '10px';
+        tombolHapus.style.backgroundColor = 'red';
+        tombolHapus.style.color = 'white';
+        tombolHapus.style.border = 'none';
+        tombolHapus.style.borderRadius = '4px';
+        tombolHapus.style.padding = '3px 8px';
+    
+        // 4. Pasang aksi saat tombol Hapus diklik
+        tombolHapus.onclick = function(event) {
+            event.stopPropagation(); // Mencegah event klik pada <li>
+            itemBaru.remove();
+            simpanData(); // Simpan perubahan setelah menghapus tugas
+        };
+        
+        // 5. tempelkan tombol Hapus ke dalam <li>, lalu masukan <li> ke dalam daftar
+        itemBaru.appendChild(tombolHapus);
+        daftarTugas.appendChild(itemBaru);
+        simpanData(); // Simpan perubahan setelah menambahkan tugas
+        document.getElementById('input-tugas').value = ''; // Kosongkan kotak input setelah menambahkan tugas
     }    
 </script>
 
