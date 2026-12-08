@@ -1,0 +1,34 @@
+<div style="max-width: 400px; margin: 40px auto; padding: 20px; border: 1px solid #ddd; border-radius: 10px; font-family: arial, sans-serif;">
+
+    <h2 style="color: green; text-align: center;">Hitung Diskon Belanja</h2>
+
+    <input id="harga-awal" type="number" placeholder="Harga barang (Rp)" style="width: 100%; padding: 8px; margin-bottom: 10px;" />
+    <input id="persen-diskon" type="number" placeholder="diskon (%)" style="width: 100%; padding: 8px; margin-bottom: 10px;" />
+
+    <button onclick="hitungDiskon()" style="width: 100%; background-color: green; color: white; padding: 10px; border: none; border-radius: 5px;">
+        Hitung Harga Akhir   
+    </button>
+
+    <p id="hasil-diskon" style="font-size: 18px; font-weight: bold; margin-top: 15px;">
+        Harga Bayar: Rp 0
+    </p>
+
+    </div>
+
+<script>
+    function hitungDiskon() {
+        // 1. ambil angka dari 'harga-awal' dan 'persen-diskon'
+        let harga = Number(document.getElementById('harga-awal').value);
+        let diskon = Number(document.getElementById('persen-diskon').value);
+
+        // 2. Hitung potongan = harga * (diskon / 100)
+        let potongan = harga * (diskon / 100);
+
+        // 3. Hitung hargaAkhir = harga - potongan
+        let hargaAkhir = harga - potongan;
+
+        // 4. Tampilkan ke 'hasil-diskon' pakai .innerText
+        document.getElementById('hasil-diskon').innerText = `Harga Bayar: Rp ${hargaAkhir.toLocaleString()}`;
+    }
+</script>
+
