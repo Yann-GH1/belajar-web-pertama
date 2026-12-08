@@ -22,7 +22,7 @@
        let nama = document.getElementById('kotak-nama').value;
 
          if (nama === '') {
-                alert("Tulsi nama dulu Bos!");
+                alert("Tulis nama dulu Bos!");
           } else {
                 document.getElementById('pesan').innerText = 'Hallo ' + nama + ', Terima kasih telah mengklik tombol ini!';
           }
@@ -85,129 +85,7 @@
 
 <input id="input-tugas" type="text" placeholder="Tambahkan tugas baru..." style="padding: 8px; width: 200px;"> 
 <button onclick="tambahTugas()" 
- style="background-color: orange; color: white; padding: 10px 20px; border: none; border-radius: 5px;"> + Tambah Tug
-<ul id="daftar-tugas" style="margin-top: 15px; font-size: 18px;">
-    <li>Belajar JavaScript</li>
-</ul>
-
-<script>
-    let dataTersimpan = localStorage.getItem('daftarTugas');
-    if (dataTersimpan) {
-        document.getElementById('daftar-tugas').innerHTML = dataTersimpan;
-    }  
-
-    function tambahTugas() {
-        let teksTugas = document.getElementById('input-tugas').value;
-
-        if (teksTugas === '') {
-            alert("Tulis tugas dulu Bos!");
-            return;
-        }   
-
-        // 1. Ciptakan tag <li> baru secara otomatis
-        let itemBaru = document.createElement('li');
-        itemBaru.innerText = teksTugas;
-
-        // 2. Tambahkan <li> baru itu ke dalam wadah <ul id="daftar-tugas">
-            document.getElementById('daftar-tugas').appendChild(itemBaru);  
-
-            localStorage.setItem('daftarTugas', document.getElementById('daftar-tugas').innerHTML);
-
-        // 3. Kosongkan kotak input setelah menambahkan tugas
-        document.getElementById('input-tugas').value = '';
-    }    
-</script>
-
-<div style="max-width: 500px; margin: 30px auto; padding: 25px; border: 1px solid #ddd; border-radius:  12px; font-family: arial, sans-serif; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">
-
-<h1 style="color: blue; text-align: center;">Hi Dunia</h1>
-
-<p id="pesan" style="font-size: 18px; color: gray;">Ini adalah website coba coba</p>
-
-<ul>
-    <li>Belajar hal baik</li>
-    <li>Main game</li>
-    <li>nonton film</li>
-</ul>
-
-<input id="kotak-nama" type="text" placeholder="Ketik namamu di sini..." style="padding: 8px; border-radius: 5px; border: 1px solid gray;">
-
-<button
- onclick="cekNama()"
- style="background-color: blue; color: white; padding: 10px 20px; border: none; border-radius: 5px;">Klik Saya
-</button>
-
-<script>
-    function cekNama() {
-       let nama = document.getElementById('kotak-nama').value;
-
-         if (nama === '') {
-                alert("Tulsi nama dulu Bos!");
-          } else {
-                document.getElementById('pesan').innerText = 'Hallo ' + nama + ', Terima kasih telah mengklik tombol ini!';
-          }
-    }
-</script>
-
-
-
-<hr style="margin: 30px 0;">
-
-<h2>Kalkulator Tambah Mini</h2>
-
-<input id="angka1" type="number" placeholder="angka pertama" style="padding: 8px; width: 120px;">
-
-<select id="operasi" style="padding: 8px; font-size: 16px;">
-    <option value="+">+</option>
-    <option value="-">-</option>
-    <option value="*">*</option>
-    <option value="/">÷</option>
-</select>
-
-<input id="angka2" type="number" placeholder="angka kedua" style="padding: 8px; width: 120px;">
-
-<button onclick="hitungTambah()"
- style="background-color: green; color: white; padding: 10px 20px; border: none; border-radius: 5px;">Hitung
-</button>
-
-<p id="hasil-hitung" style="font-size: 20px; font-weight: bold;">hasil: 0</p>
-
-<script>
-    function hitungTambah() {
-        let angka1 = Number(document.getElementById('angka1').value);
-        let angka2 = Number(document.getElementById('angka2').value);
-        let operasi = document.getElementById('operasi').value;
-        let hasil = 0;
-
-        if (operasi === '+') {
-            hasil = angka1 + angka2;
-        } else if (operasi === '-'){
-            hasil = angka1 - angka2;
-        } else if (operasi === '*') {
-            hasil = angka1 * angka2;
-        } else if (operasi === '/') {
-            if (angka2 === 0) {
-                alert("Tidak bisa membagi dengan nol!");
-                return;
-            }
-            hasil = angka1 / angka2;
-        }
-
-        document.getElementById('hasil-hitung').innerText = 'hasil: ' + hasil;
-    }
-</script>
-
-
-
-<hr style="margin: 30px 0;">
-
-<h2>Daftar Tugas Harian</h2>
-
-<input id="input-tugas" type="text" placeholder="Tambahkan tugas baru..." style="padding: 8px; width: 200px;"> 
-<button onclick="tambahTugas()" 
- style="background-color: orange; color: white; padding: 10px 20px; border: none; border-radius: 5px;"> + Tambah Tugas
-</button>
-
+ style="background-color: orange; color: white; padding: 10px 20px; border: none; border-radius: 5px;"> + Tambah Tugas</button>
 <ul id="daftar-tugas" style="margin-top: 15px; font-size: 18px;">
     <li>Belajar JavaScript</li>
 </ul>
