@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 <div style="max-width: 300px; margin: 50px auto; padding: 20px; border: 2px solid #ddd; border-radius: 10px; font-family: arial, sans-serif; text-align: center; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">  
 
 <input id="umur" type="number" placeholder="Masukkan umur Anda" style="padding: 8px; width: 120px;">
@@ -32,41 +31,3 @@ style="background-color: green; color: white; padding: 10px 20px; border: none; 
         document.getElementById('hasil').innerText = 'hasil: ' + hasilUmur;
     }
 </script>
-
-=======
-<div style="max-width: 300px; margin: 50px auto; padding: 20px; border: 2px solid #ddd; border-radius: 10px; font-family: arial, sans-serif; text-align: center; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);">  
-
-<input id="umur" type="number" placeholder="Masukkan umur Anda" style="padding: 8px; width: 120px;">
-
-<button onclick="cek()"
-style="background-color: green; color: white; padding: 10px 20px; border: none; border-radius: 5px;">Cek Umur
-</button>
-
-<p id="hasil" style="font-size: 20px; font-weight: bold;">hasil: 0</p>
-
-<script>
-    function cek() {
-        let Umur =(document.getElementById('umur').value);
-        let hasilUmur = '';
-
-        if (Umur === '') {
-            alert('Silakan masukkan umur Anda.');
-            return;
-        } else if (Umur < 0) {
-            hasilUmur = 'Umur tidak valid!';
-        } else if (Umur < 13) {
-            hasilUmur = 'Anda adalah anak-anak.';
-        } else if (Umur < 20) {
-            hasilUmur = 'Anda adalah remaja.';
-        } else if (Umur < 60) {
-            hasilUmur = 'Anda adalah dewasa.';
-        } else {
-            hasilUmur = 'Anda adalah lansia.';
-        }
-
-        document.getElementById('hasil').innerText = 'hasil: ' + hasilUmur;
-    }
-</script>
-
->>>>>>> 69b7ab3d32111c14467d772086da9bc03cceba8b
-</div> 
